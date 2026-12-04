@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallpaper Stack Shuffle</title>
+<meta name="description" content="Rotate your own photos as wallpaper on a schedule. Offline, private, no ads. An open-source Android app.">
+<meta name="theme-color" content="#1e1b4b">
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wallpaper Stack Shuffle">
+<meta property="og:description" content="Your photos. A fresh wallpaper, on schedule.">
+<meta property="og:url" content="https://gcg.me/wpchanger/">
+<meta property="og:image" content="https://gcg.me/wpchanger/images/featureGraphic.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg-top: #1e1b4b;
+    --bg-bottom: #352e8a;
+    --text: #ffffff;
+    --muted: #c7c4f0;
+    --card: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --green: #84cc16;
+    --amber: #f59e0b;
+    --rust: #b45309;
+    --sky: #0ea5e9;
+    --radius: 24px;
+    --font: "Avenir Next", Avenir, "Segoe UI Variable Display", "Segoe UI", Roboto, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--text);
+    background: var(--bg-top) linear-gradient(180deg, var(--bg-top) 0%, #211e55 30%, var(--bg-bottom) 100%) no-repeat;
+    min-height: 100vh;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+  .dots { display: flex; gap: 10px; justify-content: center; }
+  .dots i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+  .dots i:nth-child(1) { background: var(--green); }
+  .dots i:nth-child(2) { background: var(--amber); }
+  .dots i:nth-child(3) { background: var(--rust); }
+  .dots i:nth-child(4) { background: var(--sky); }
+
+  /* Hero */
+  .hero { text-align: center; padding-block: 72px 48px; }
+  .hero img.icon {
+    width: 112px; height: 112px; border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 7vw, 4.25rem);
+    font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;
+    margin: 28px 0 16px; text-wrap: balance;
+  }
+  .hero .tagline {
+    font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+    color: var(--muted); margin: 0 auto; max-width: 36ch; text-wrap: balance;
+  }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 36px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 24px; border-radius: 999px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    border: 1px solid var(--card-border);
+  }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn.primary { background: #fff; color: var(--bg-top); border-color: #fff; }
+  .btn.soon { background: var(--card); color: var(--muted); cursor: default; }
+  a.btn:hover { filter: brightness(0.92); }
+  a.btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+  .badges {
+    display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center;
+    margin: 28px 0 0; padding: 0; list-style: none;
+    color: var(--muted); font-size: 0.95rem;
+  }
+  .badges li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+  /* Screenshots */
+  .shots {
+    display: grid; grid-auto-flow: column;
+    grid-auto-columns: min(72vw, 260px);
+    gap: 20px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding: 0 16px;
+    padding: 24px 16px 32px; margin: 0 -16px;
+    scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent;
+  }
+  @media (min-width: 1100px) {
+    .shots { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible; margin: 0; padding: 24px 0 32px; }
+  }
+  .shots img {
+    width: 100%; height: auto; aspect-ratio: 9 / 16; display: block;
+    border-radius: var(--radius); scroll-snap-align: start;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--card-border);
+  }
+
+  /* Features */
+  section h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800;
+    letter-spacing: -0.01em; line-height: 1.15;
+    text-align: center; margin: 0 0 12px; text-wrap: balance;
+  }
+  section .lede { text-align: center; color: var(--muted); margin: 0 auto 36px; max-width: 52ch; }
+  .features { padding-block: 64px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+  .card h3::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; }
+  .card p { margin: 0; color: var(--muted); }
+
+  .how { padding-block: 16px 64px; }
+  .steps { counter-reset: s; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); list-style: none; padding: 0; margin: 0; }
+  .steps li { counter-increment: s; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 24px; color: var(--muted); }
+  .steps li::before {
+    content: counter(s); display: grid; place-items: center;
+    width: 36px; height: 36px; border-radius: 50%; margin-bottom: 12px;
+    background: #fff; color: var(--bg-top); font-weight: 800;
+  }
+  .steps strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+  .privacy {
+    text-align: center; padding: 56px 24px; margin: 0 0 64px;
+    border-radius: 32px; border: 1px solid var(--card-border);
+    background: linear-gradient(135deg, rgba(132, 204, 22, 0.14), rgba(14, 165, 233, 0.14));
+  }
+  .privacy p { color: var(--muted); max-width: 56ch; margin: 0 auto; }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--card-border); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--text); text-decoration: underline; }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero wrap">
+    <img class="icon" src="images/icon.png" alt="" width="112" height="112">
+    <h1>Wallpaper Stack Shuffle</h1>
+    <p class="tagline">Your photos. A fresh wallpaper, on schedule.</p>
+    <div class="cta">
+      <!-- Once the Play listing is public, replace this span with:
+           <a class="btn primary" href="https://play.google.com/store/apps/details?id=me.gcg.wpchanger">…Get it on Google Play</a> -->
+      <span class="btn soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3 13.8 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Zm11.3 10.8 2.5 2.4-11 6.3 8.5-8.7Zm0-2.2L6.4 2.2l11 6.3-2.5 2.4Zm3.7-1.7 2.6 1.5c.8.5.8 1.6 0 2.1l-2.6 1.5-2.7-2.6 2.7-2.5Z"/></svg>
+        Coming soon to Google Play
+      </span>
+      <a class="btn primary" href="https://github.com/gcg/wpchanger">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        View source on GitHub
+      </a>
+    </div>
+    <ul class="badges" aria-label="Highlights">
+      <li>No internet permission</li>
+      <li>No ads or tracking</li>
+      <li>Free &amp; open source</li>
+      <li>Android 14+</li>
+    </ul>
+  </header>
+
+  <div class="wrap">
+    <div class="shots" tabindex="0" aria-label="App screenshots">
+      <img src="images/phoneScreenshots/1.png" width="1080" height="1920" alt="Main screen: auto-change is on, rotating every 3 hours on home and lock screen from the Landscapes stack.">
+      <img src="images/phoneScreenshots/2.png" width="1080" height="1920" loading="lazy" alt="Stacks: Landscapes and Night Sky stacks, with a grid of landscape photos.">
+      <img src="images/phoneScreenshots/3.png" width="1080" height="1920" loading="lazy" alt="Full-screen preview of a sunset photo with its size and the date it was added.">
+      <img src="images/phoneScreenshots/4.png" width="1080" height="1920" loading="lazy" alt="The app in dark mode with Material You colors.">
+      <img src="images/phoneScreenshots/5.png" width="1080" height="1920" loading="lazy" alt="A mountain lock screen next to a starry night home screen.">
+    </div>
+  </div>
+
+  <section class="features wrap" aria-labelledby="features-title">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h2 id="features-title" style="margin-top:20px">Set it once. Enjoy something new all day.</h2>
+    <p class="lede">Pick a few favorite shots or a whole album, choose how often you want a change, and it quietly takes care of the rest.</p>
+    <div class="grid">
+      <div class="card" style="--c: var(--green)">
+        <h3>Smart shuffle</h3>
+        <p>Every photo gets its turn before any repeats, and you never see the same one twice in a row.</p>
+      </div>
+      <div class="card" style="--c: var(--amber)">
+        <h3>Stacks for every mood</h3>
+        <p>Group photos into stacks like Landscapes or Friends, move photos between them, and pick which one rotates.</p>
+      </div>
+      <div class="card" style="--c: var(--rust)">
+        <h3>Easy on your battery</h3>
+        <p>Uses Android's own job scheduler and pauses in Battery Saver. Nothing runs between changes.</p>
+      </div>
+      <div class="card" style="--c: var(--sky)">
+        <h3>Home, lock, or both</h3>
+        <p>Choose which screens get the new look, or tap “Change Wallpaper Now” whenever you want a fresh one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how wrap" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <p class="lede">Three steps, then forget about it.</p>
+    <ol class="steps">
+      <li><strong>Add your photos</strong>Use the system photo picker, or import a whole folder at once. Duplicates are skipped.</li>
+      <li><strong>Pick an interval</strong>Every 30 minutes, 1 hour, 3 hours, 6 hours, or once a day.</li>
+      <li><strong>Turn it on</strong>It keeps rotating in the background, even after a restart, with an optional preview notification.</li>
+    </ol>
+  </section>
+
+  <div class="wrap">
+    <section class="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Private by design</h2>
+      <p>The app has no internet permission, so your photos never leave your phone. No accounts, no ads, no analytics. Photos are copied into the app's private storage, so rotation keeps working even if the originals move.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Guney Can Gokoglu</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/gcg/wpchanger">Source code</a>
+      <a href="https://github.com/gcg/wpchanger/blob/main/PRIVACY.md">Privacy policy</a>
+      <a href="https://github.com/gcg/wpchanger/issues">Report an issue</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
