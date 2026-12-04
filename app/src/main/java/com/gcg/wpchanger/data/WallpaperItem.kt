@@ -17,6 +17,5 @@ data class WallpaperItem(
      * [file] lives in app-private storage, so a raw `file://` Uri would throw
      * FileUriExposedException on API 24+; this routes through the app's FileProvider instead.
      */
-    fun contentUri(context: Context): Uri =
-        FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+    fun contentUri(context: Context): Uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
 }

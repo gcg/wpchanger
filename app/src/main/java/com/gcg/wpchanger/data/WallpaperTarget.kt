@@ -9,8 +9,6 @@ enum class WallpaperTarget(val label: String, val flag: Int) {
     ;
 
     companion object {
-        fun fromName(name: String?): WallpaperTarget {
-            return entries.find { it.name == name } ?: BOTH
-        }
+        fun fromName(name: String?): WallpaperTarget = entries.find { it.name == name } ?: BOTH
     }
 }
