@@ -16,8 +16,6 @@ enum class TimerInterval(
     ;
 
     companion object {
-        fun fromName(name: String?): TimerInterval {
-            return entries.find { it.name == name } ?: HOURS_1
-        }
+        fun fromName(name: String?): TimerInterval = entries.find { it.name == name } ?: HOURS_1
     }
 }

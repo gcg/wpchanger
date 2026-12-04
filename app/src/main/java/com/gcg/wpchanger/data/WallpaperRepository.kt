@@ -68,15 +68,13 @@ class WallpaperRepository(private val context: Context) {
         _wallpapers.value = loadWallpaperItems(stack)
     }
 
-    private fun stackNames(): List<String> =
-        rootDir.listFiles()
-            ?.filter { it.isDirectory }
-            ?.map { it.name }
-            ?.sortedWith(String.CASE_INSENSITIVE_ORDER)
-            ?: emptyList()
+    private fun stackNames(): List<String> = rootDir.listFiles()
+        ?.filter { it.isDirectory }
+        ?.map { it.name }
+        ?.sortedWith(String.CASE_INSENSITIVE_ORDER)
+        ?: emptyList()
 
-    private fun imageFiles(dir: File): List<File> =
-        dir.listFiles()?.filter { it.isFile && isImageFile(it.name) }.orEmpty()
+    private fun imageFiles(dir: File): List<File> = dir.listFiles()?.filter { it.isFile && isImageFile(it.name) }.orEmpty()
 
     private fun loadStacks(): List<WallpaperStack> = stackNames().map { WallpaperStack(it, imageFiles(stackDir(it)).size) }
 
@@ -114,21 +112,19 @@ class WallpaperRepository(private val context: Context) {
         stackDir(name).deleteRecursively()
     }
 
-    private fun loadWallpaperItems(stack: String): List<WallpaperItem> {
-        return imageFiles(stackDir(stack))
-            .map { file ->
-                val id = file.nameWithoutExtension
-                val cleanName = parseDisplayName(file.name)
-                WallpaperItem(
-                    id = id,
-                    file = file,
-                    name = cleanName,
-                    sizeBytes = file.length(),
-                    addedTimestamp = file.lastModified(),
-                )
-            }
-            .sortedByDescending { it.addedTimestamp }
-    }
+    private fun loadWallpaperItems(stack: String): List<WallpaperItem> = imageFiles(stackDir(stack))
+        .map { file ->
+            val id = file.nameWithoutExtension
+            val cleanName = parseDisplayName(file.name)
+            WallpaperItem(
+                id = id,
+                file = file,
+                name = cleanName,
+                sizeBytes = file.length(),
+                addedTimestamp = file.lastModified(),
+            )
+        }
+        .sortedByDescending { it.addedTimestamp }
 
     suspend fun importFromUris(stack: String, uris: List<Uri>): ImportSummary = withContext(Dispatchers.IO) {
         val dir = stackDir(stack)
@@ -280,19 +276,17 @@ class WallpaperRepository(private val context: Context) {
      * any of them repeat, instead of a fresh independent random pick each time (which can favor
      * the same handful of photos while starving the rest of the pool).
      */
-    suspend fun pickNextRandomWallpaper(stack: String, lastId: String?, queue: List<String>): ShufflePickResult =
-        withContext(Dispatchers.IO) {
-            val currentList = loadWallpaperItems(stack)
-            if (currentList.isEmpty()) return@withContext ShufflePickResult(null, emptyList())
+    suspend fun pickNextRandomWallpaper(stack: String, lastId: String?, queue: List<String>): ShufflePickResult = withContext(Dispatchers.IO) {
+        val currentList = loadWallpaperItems(stack)
+        if (currentList.isEmpty()) return@withContext ShufflePickResult(null, emptyList())
 
-            val poolIds = currentList.map { it.id }
-            val pick = ShuffleBag.pickNext(poolIds, queue, lastId)
-            val item = currentList.find { it.id == pick.id }
-            ShufflePickResult(item, pick.remainingQueue)
-        }
+        val poolIds = currentList.map { it.id }
+        val pick = ShuffleBag.pickNext(poolIds, queue, lastId)
+        val item = currentList.find { it.id == pick.id }
+        ShufflePickResult(item, pick.remainingQueue)
+    }
 
-    private fun ensureHashIndex(stack: String): MutableMap<Long, MutableSet<String>> =
-        hashIndexCache.getOrPut(stack) { buildHashIndex(stackDir(stack)) }
+    private fun ensureHashIndex(stack: String): MutableMap<Long, MutableSet<String>> = hashIndexCache.getOrPut(stack) { buildHashIndex(stackDir(stack)) }
 
     private fun buildHashIndex(dir: File): MutableMap<Long, MutableSet<String>> {
         val index = mutableMapOf<Long, MutableSet<String>>()
@@ -317,24 +311,22 @@ class WallpaperRepository(private val context: Context) {
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
-    private fun queryDisplayName(uri: Uri): String? {
-        return try {
-            var name: String? = null
-            if (uri.scheme == "content") {
-                val cursor = context.contentResolver.query(uri, null, null, null, null)
-                cursor?.use {
-                    if (it.moveToFirst()) {
-                        val index = it.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                        if (index != -1) {
-                            name = it.getString(index)
-                        }
+    private fun queryDisplayName(uri: Uri): String? = try {
+        var name: String? = null
+        if (uri.scheme == "content") {
+            val cursor = context.contentResolver.query(uri, null, null, null, null)
+            cursor?.use {
+                if (it.moveToFirst()) {
+                    val index = it.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                    if (index != -1) {
+                        name = it.getString(index)
                     }
                 }
             }
-            name ?: uri.lastPathSegment
-        } catch (e: Exception) {
-            null
         }
+        name ?: uri.lastPathSegment
+    } catch (e: Exception) {
+        null
     }
 
     private fun getExtension(filename: String, uri: Uri): String {

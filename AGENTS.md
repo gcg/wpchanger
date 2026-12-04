@@ -27,7 +27,7 @@ If only formatting or linting is needed:
 
 ## 2. Architecture & Design Principles
 
-- **Target SDK**: Android 16 (`targetSdk = 36`, `compileSdk = 36`), the minimum Google Play accepts for new apps and updates since Aug 31, 2026.
+- **Target SDK**: Android 16 (`targetSdk = 36`), the minimum Google Play accepts for new apps and updates since Aug 31, 2026. `compileSdk` is 37.2 because current AndroidX libraries require it; this doesn't change runtime behavior.
 - **Minimum SDK**: Android 14 (`minSdk = 34`). Only the last 2 major Android releases are supported.
 - **UI Framework**: Modern Jetpack Compose with Material 3 and dynamic color theming.
   - Composable functions must be decorated with `@Composable`.

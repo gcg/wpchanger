@@ -101,8 +101,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
 import com.gcg.wpchanger.R
 import com.gcg.wpchanger.data.StackNames
 import com.gcg.wpchanger.data.TimerInterval
@@ -301,6 +302,7 @@ fun HomeScreen(
             onConfirm = { viewModel.clearAllWallpapers() },
             onDismiss = { dialog = null },
         )
+
         HomeDialog.NEW -> StackNameDialog(
             title = "New Stack",
             initialName = "",
@@ -309,6 +311,7 @@ fun HomeScreen(
             onConfirm = { viewModel.createStack(it) },
             onDismiss = { dialog = null },
         )
+
         HomeDialog.RENAME -> StackNameDialog(
             title = "Rename Stack",
             initialName = uiState.activeStack,
@@ -317,6 +320,7 @@ fun HomeScreen(
             onConfirm = { viewModel.renameActiveStack(it) },
             onDismiss = { dialog = null },
         )
+
         HomeDialog.DELETE -> ConfirmDialog(
             title = "Delete \"${uiState.activeStack}\"?",
             text = "This removes the stack and its ${uiState.wallpapers.size} photo(s) from the app. " +
@@ -325,6 +329,7 @@ fun HomeScreen(
             onConfirm = { viewModel.deleteActiveStack() },
             onDismiss = { dialog = null },
         )
+
         null -> Unit
     }
 
@@ -697,10 +702,8 @@ private fun TargetScreenCard(
     }
 }
 
-private fun hasNotificationPermission(context: Context): Boolean {
-    return ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
-        PackageManager.PERMISSION_GRANTED
-}
+private fun hasNotificationPermission(context: Context): Boolean = ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+    PackageManager.PERMISSION_GRANTED
 
 private fun isBatterySaverOn(context: Context): Boolean {
     val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return false
